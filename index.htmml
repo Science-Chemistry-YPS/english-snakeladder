@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake and Ladder English</title>
+    <title>Snake and Ladder ENGLISH</title>
     <!-- Impor Font Awesome untuk Ikon Bidak -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Impor Google Font -->
@@ -17,30 +17,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 
     <style>
-        /* Variabel Global untuk Tema Warna */
+        /* Variabel Global untuk Tema Warna yang Diperbarui */
         :root {
-            --color-primary: #007BFF; /* Biru Primer */
-            --color-primary-dark: #0056b3;
-            --color-accent: #FB8C00;  /* Oranye (untuk dadu) */
-            --color-accent-dark: #E65100;
-            --color-danger: #E53935;  /* Merah (Ular) */
-            --color-success: #43A047; /* Hijau (Tangga) */
-            --color-surface: #ffffff; /* Latar Belakang Konten */
-            --color-background: #f4f7f6; /* Latar Belakang Halaman */
-            --color-text: #333333;
-            --color-text-secondary: #555555;
-            --color-border: #e0e0e0;
-            --border-radius: 8px;
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 10px rgba(0,0,0,0.1);
+            --color-primary: #2E7D32; /* Hijau Segar */
+            --color-primary-dark: #1B5E20;
+            --color-accent: #FFC107;  /* Kuning Dadu */
+            --color-accent-dark: #FFA000;
+            --color-danger: #D32F2F;  /* Merah Ular */
+            --color-success: #388E3C; /* Hijau Tangga */
+            --color-surface: #ffffff;
+            --color-background: #f0f4f8;
+            --color-text: #2c3e50;
+            --color-text-secondary: #546e7a;
+            --color-border: #cfd8dc;
+            --border-radius: 12px;
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         /* Pengaturan Dasar Halaman */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--color-background);
@@ -61,7 +56,7 @@
             align-items: flex-start;
             gap: 2rem;
             width: 100%;
-            max-width: 1400px;
+            max-width: 1300px;
         }
 
         /* Panel Kiri (Papan Permainan) */
@@ -85,17 +80,15 @@
             display: grid;
             grid-template-columns: repeat(10, 1fr);
             grid-template-rows: repeat(10, 1fr);
-            border: 4px solid #333;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-md);
-            position: relative;
-            
-            /* Penyesuaian Ukuran Responsif */
+            border: 5px solid #333;
+            border-radius: 8px;
+            background: #fff;
             width: 100%;
-            max-width: 800px;
+            max-width: 700px;
             height: auto;
             aspect-ratio: 1 / 1;
             max-height: 85vh;
+            box-shadow: var(--shadow-md);
         }
 
         /* Kotak-kotak di Papan */
@@ -113,7 +106,7 @@
         }
         
         /* Pewarnaan Papan 4 Warna */
-        .cell:nth-child(4n+1) { background-color: #ffebee; }
+        .cell:nth-child(4n+1) { background-color: #f1f8e9; }
         .cell:nth-child(4n+2) { background-color: #fffde7; }
         .cell:nth-child(4n+3) { background-color: #e8f5e9; }
         .cell:nth-child(4n+4) { background-color: #e3f2fd; }
@@ -149,19 +142,6 @@
             to { opacity: 0.7; }
         }
 
-        /* Style untuk ikon gambar Ular/Tangga */
-        .board-icon {
-            position: absolute;
-            width: 70%;
-            height: 70%;
-            object-fit: contain;
-            bottom: 2px;
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0.8;
-            z-index: 1;
-        }
-
         /* Bidak Pemain */
         .pawn {
             position: absolute;
@@ -172,7 +152,6 @@
             justify-content: center;
             align-items: center;
             font-size: 0.9rem;
-            font-weight: bold;
             color: white;
             border: 2px solid #ffffff; 
             z-index: 10;
@@ -187,7 +166,6 @@
         .pawn[data-player-id="3"] { left: 5%; top: 50%; }
         .pawn[data-player-id="4"] { left: 35%; top: 50%; }
         .pawn[data-player-id="5"] { left: 65%; top: 50%; }
-
 
         /* PANEL KANAN (DASHBOARD) */
         .right-panel {
@@ -207,92 +185,61 @@
         }
         
         .game-container:not(.game-started) .right-panel {
-            max-width: 700px; 
+            max-width: 600px; 
         }
 
-        /* Pengaturan Pra-Permainan (Halaman Muka) */
+        /* Pengaturan Pra-Permainan */
         #pre-game-settings {
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
-
-        .game-container.game-started #pre-game-settings {
-            display: none;
-        }
+        .game-container.game-started #pre-game-settings { display: none; }
         
-        /* Elemen Selamat Datang */
         .welcome-header {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
             text-align: center;
             margin-bottom: 20px;
             padding-bottom: 15px;
             border-bottom: 1px dashed var(--color-border);
         }
-        .header-deco-img {
-            width: 50px; 
-            height: 50px;
-            object-fit: contain;
-        }
         .welcome-header h1 {
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: var(--color-primary);
         }
-
         .welcome-marquee {
             font-weight: 500;
-            color: var(--color-accent-dark);
-            background-color: #fff3e0; 
+            color: var(--color-primary-dark);
+            background-color: #e8f5e9; 
             padding: 8px;
             border-radius: 5px;
             margin-bottom: 10px; 
         }
 
-        /* Input Nama Pemain */
         #player-names-container {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-height: 250px;
-            overflow-y: auto;
-            padding-right: 5px;
         }
-        .player-name-input {
-            display: none; 
-            align-items: center;
-            gap: 10px;
-        }
-        .player-name-input label {
-            flex-basis: 70px; 
-        }
+        .player-name-input { display: none; align-items: center; gap: 10px; }
+        .player-name-input label { flex-basis: 70px; }
         .player-name-input input {
             flex: 1; 
             padding: 0.5rem;
             border: 1px solid var(--color-border);
-            border-radius: var(--border-radius);
+            border-radius: 8px;
             font-family: 'Inter', sans-serif;
         }
         
-        .actions-container {
-            display: flex;
-            gap: 10px;
-            margin-top: 1rem;
-        }
-        .actions-container .btn {
-            flex: 1; 
-        }
+        .actions-container { display: flex; gap: 10px; margin-top: 1rem; }
+        .actions-container .btn { flex: 1; }
 
         /* Panel Kontrol Saat Permainan Berlangsung */
         .game-container:not(.game-started) #turn-display,
         .game-container:not(.game-started) #dice-container,
         .game-container:not(.game-started) #game-log-container,
         .game-container:not(.game-started) .dashboard-title,
-        .game-container:not(.game-started) #reset-button,
-        .game-container:not(.game-started) #end-game-btn, 
         .game-container:not(.game-started) #download-results-btn { 
             display: none;
         }
@@ -305,126 +252,61 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Tampilan Giliran */
-        #turn-display {
-            width: 100%;
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        #turn-text {
-            font-size: 1.3rem;
-            font-weight: 500;
-        }
+        #turn-display { width: 100%; text-align: center; margin-bottom: 1.5rem; }
+        #turn-text { font-size: 1.3rem; font-weight: 500; }
         #player-turn-color {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid rgba(0,0,0,0.3);
-            margin-left: 10px;
-            vertical-align: middle;
+            display: inline-block; width: 20px; height: 20px;
+            border-radius: 50%; border: 2px solid rgba(0,0,0,0.3);
+            margin-left: 10px; vertical-align: middle;
         }
         
-        /* Daftar Pemenang & Skor di Akhir */
-        #winner-list {
-            list-style: none;
-            padding: 0;
-            text-align: left; 
-            font-size: 1rem; 
-            line-height: 1.8;
-            width: 100%;
-        }
-        #winner-list h3 {
-            font-size: 1.2rem;
-            color: var(--color-primary);
-            text-align: center;
-            margin-bottom: 0.5rem;
-        }
+        #winner-list { list-style: none; padding: 0; text-align: left; width: 100%; }
+        #winner-list h3 { color: var(--color-primary); text-align: center; margin-bottom: 0.5rem; }
         #winner-list li {
-            font-weight: 500;
-            display: flex;
-            justify-content: space-between; 
-            border-bottom: 1px dashed var(--color-border);
-            padding: 2px 0;
-        }
-        #winner-list li .score {
-            font-weight: 700;
-            color: var(--color-text-secondary);
+            display: flex; justify-content: space-between; 
+            border-bottom: 1px dashed var(--color-border); padding: 5px 0;
         }
 
         /* Kontainer Dadu */
         #dice-container {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 1.5rem;
+            width: 100%; display: flex; flex-direction: column;
+            align-items: center; margin-bottom: 1.5rem;
         }
         
         /* Tombol Umum */
         .btn {
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: var(--border-radius);
-            cursor: pointer;
-            background-color: var(--color-primary);
-            color: white;
-            transition: background-color 0.2s;
-            width: 100%; 
+            font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+            padding: 0.75rem 1.5rem; border: none; border-radius: 8px;
+            cursor: pointer; background-color: var(--color-primary); color: white;
+            transition: background-color 0.2s; width: 100%; 
         }
-        .btn:hover {
-            background-color: var(--color-primary-dark);
-        }
-        .btn:disabled {
-            background-color: #aaa;
-            cursor: not-allowed;
-        }
-
-        /* Tombol sekunder & bahaya */
-        .btn-secondary { background-color: #6c757d; }
-        .btn-secondary:hover { background-color: #5a6268; }
+        .btn:hover { background-color: var(--color-primary-dark); }
+        .btn:disabled { background-color: #aaa; cursor: not-allowed; }
+        .btn-secondary { background-color: #607d8b; }
+        .btn-secondary:hover { background-color: #455a64; }
         .btn-danger { background-color: var(--color-danger); }
-        .btn-danger:hover { background-color: #c62828; }
+        .btn-danger:hover { background-color: #b71c1c; }
 
         /* DADU 3D */
-        .scene {
-            width: 100px;
-            height: 100px;
-            perspective: 600px; 
-            margin: 1rem 0; 
-        }
+        .scene { width: 80px; height: 80px; perspective: 600px; margin: 1rem 0; }
         .cube {
-            width: 100px;
-            height: 100px;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 1s; 
+            width: 80px; height: 80px; position: relative;
+            transform-style: preserve-3d; transition: transform 1s; 
         }
         .face {
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: white;
+            position: absolute; width: 80px; height: 80px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2rem; font-weight: bold; color: #333;
             background-color: var(--color-accent); 
-            border: 3px solid var(--color-accent-dark);
-            border-radius: 5px;
+            border: 3px solid var(--color-accent-dark); border-radius: 8px;
             backface-visibility: hidden;
         }
-        
-        .front  { transform: rotateY(0deg) translateZ(50px); }
-        .back   { transform: rotateY(180deg) translateZ(50px); background-color: var(--color-accent); }
-        .right  { transform: rotateY(90deg) translateZ(50px); }
-        .left   { transform: rotateY(-90deg) translateZ(50px); }
-        .top    { transform: rotateX(90deg) translateZ(50px); }
-        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+        .front  { transform: rotateY(0deg) translateZ(40px); }
+        .back   { transform: rotateY(180deg) translateZ(40px); }
+        .right  { transform: rotateY(90deg) translateZ(40px); }
+        .left   { transform: rotateY(-90deg) translateZ(40px); }
+        .top    { transform: rotateX(90deg) translateZ(40px); }
+        .bottom { transform: rotateX(-90deg) translateZ(40px); }
         
         .front::before  { content: '1'; }
         .right::before  { content: '3'; }
@@ -433,567 +315,266 @@
         .top::before    { content: '5'; }
         .back::before   { content: '6'; }
 
-        /* Animasi Berputar */
         @keyframes roll-dice {
             0% { transform: rotateX(0deg) rotateY(0deg); }
             100% { transform: rotateX(1080deg) rotateY(1080deg); }
         }
-        .cube.rolling {
-            animation: roll-dice 1s linear;
-        }
-        
-        /* Posisi berhenti */
+        .cube.rolling { animation: roll-dice 1s linear; }
         .cube.show-1 { transform: rotateY(0deg); }
         .cube.show-2 { transform: rotateY(90deg); }
         .cube.show-3 { transform: rotateY(-90deg); }
         .cube.show-4 { transform: rotateX(90deg); }
         .cube.show-5 { transform: rotateX(-90deg); }
         .cube.show-6 { transform: rotateY(180deg); }
-        
-        #dice-container .btn {
-            width: auto; 
-            padding: 0.75rem 2rem; 
-        }
+
+        #dice-container .btn { width: auto; padding: 0.75rem 2rem; }
 
         /* Log Permainan */
-        #game-log-container {
-            width: 100%;
-            margin-top: 1.5rem;
-        }
-        #game-log-container h3 {
-            font-size: 1.1rem;
-            font-weight: 500;
-            border-bottom: 2px solid var(--color-border);
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
+        #game-log-container { width: 100%; margin-top: 1rem; }
         #game-log {
-            width: 100%;
-            height: 200px;
-            background-color: var(--color-background);
-            border: 1px solid var(--color-border);
-            border-radius: var(--border-radius);
-            padding: 0.75rem;
-            overflow-y: auto;
-            font-size: 0.9rem;
-            line-height: 1.6;
+            width: 100%; height: 180px; background-color: #fff;
+            border: 1px solid var(--color-border); border-radius: 8px;
+            padding: 0.75rem; overflow-y: auto; font-size: 0.9rem;
         }
-        #game-log p {
-            margin-bottom: 0.5rem;
-            border-bottom: 1px dashed #ddd;
-            padding-bottom: 0.5rem;
-        }
-        #game-log p:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
+        #game-log p { border-bottom: 1px dashed #eee; padding-bottom: 5px; margin-bottom: 5px; }
 
         .board-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 1rem;
-            width: 100%;
-            max-width: 800px; 
-            padding: 0 1rem; 
+            display: flex; gap: 10px; margin-top: 1rem; width: 100%; max-width: 700px; 
         }
-        .board-actions .btn {
-            flex: 1; 
-            width: auto;
-            padding: 0.75rem 1.5rem;
-        }
+        .board-actions .btn { flex: 1; }
 
-        #download-results-btn {
-            margin-top: 0.5rem;
+        /* MODAL */
+        .modal {
+            position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6); display: flex; justify-content: center;
+            align-items: center; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
-
-        /* --- MODAL (POP-UP) --- */
-        #question-modal {
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-        #question-modal.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal.visible { opacity: 1; pointer-events: auto; }
         .modal-content {
-            background-color: var(--color-surface);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-md);
-            width: 90%;
-            max-width: 500px;
-            text-align: center;
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-            overflow: hidden; 
+            background-color: #fff; border-radius: var(--border-radius);
+            width: 90%; max-width: 500px; text-align: center; overflow: hidden;
+            transform: scale(0.9); transition: transform 0.3s; box-shadow: var(--shadow-md);
         }
-        #question-modal.visible .modal-content {
-            transform: scale(1);
-        }
-        
+        .modal.visible .modal-content { transform: scale(1); }
         .modal-content h2 {
-            font-size: 1.4rem;
-            background-color: var(--color-primary);
-            color: white;
-            padding: 1rem 1.5rem;
-            margin: 0;
+            background-color: var(--color-primary); color: white;
+            padding: 1rem; margin: 0; font-size: 1.3rem;
         }
+        .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
         
-        .modal-body {
-            padding: 1.5rem 2rem 2rem 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
         #modal-timer {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background-color: #fff3e0; 
-            color: var(--color-accent-dark);
-            padding: 0.5rem;
-            border-radius: var(--border-radius);
-            border: 2px solid var(--color-accent);
+            font-size: 1.4rem; font-weight: 700; background-color: #fff3e0;
+            color: #e65100; padding: 0.5rem; border-radius: 8px; border: 2px solid var(--color-accent);
         }
+        #question-text { font-size: 1.1rem; font-weight: 500; }
         
-        #question-text {
-            font-size: 1.1rem;
-            font-weight: 500;
-            line-height: 1.6;
-            color: var(--color-text-secondary);
-        }
-
-        #options-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.75rem;
-        }
-
+        #options-container { display: grid; gap: 0.75rem; }
         .option-btn {
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            padding: 0.75rem;
-            border: 2px solid var(--color-border);
-            border-radius: var(--border-radius);
-            cursor: pointer;
-            background-color: #f8f9fa; 
-            color: var(--color-text);
-            text-align: left;
-            transition: all 0.2s;
+            padding: 0.75rem; border: 2px solid var(--color-border);
+            border-radius: 8px; cursor: pointer; background-color: #f8f9fa;
+            font-weight: 500; font-size: 1rem; transition: 0.2s;
         }
-        .option-btn:hover:not(:disabled) {
-            background-color: #e9ecef;
-            border-color: var(--color-primary);
-        }
-        .option-btn:disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-        
-        .option-btn.correct {
-            background-color: var(--color-success) !important;
-            color: white;
-            border-color: var(--color-success);
-        }
-        .option-btn.incorrect {
-            background-color: var(--color-danger) !important;
-            color: white;
-            border-color: var(--color-danger);
-        }
+        .option-btn:hover:not(:disabled) { border-color: var(--color-primary); }
+        .option-btn.correct { background-color: var(--color-success); color: white; }
+        .option-btn.incorrect { background-color: var(--color-danger); color: white; }
 
-        #modal-feedback {
-            margin-top: 1rem;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-        #modal-feedback.correct { color: var(--color-success); }
-        #modal-feedback.incorrect { color: var(--color-danger); }
-
-        /* Modal Aturan Permainan */
-        #rules-modal {
-            position: fixed;
-            z-index: 1001;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-        #rules-modal.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        #rules-modal .modal-content {
-            background-color: var(--color-surface);
-            padding: 0; 
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-md);
-            width: 90%;
-            max-width: 500px;
-            text-align: left;
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-            max-height: 80vh;
-            overflow: hidden; 
-        }
-        #rules-modal.visible .modal-content {
-            transform: scale(1);
-        }
-        #rules-modal h2 {
-            font-size: 1.4rem;
-            margin: 0;
-            color: white;
-            background-color: var(--color-primary);
-            padding: 1rem 1.5rem;
-            text-align: center;
-        }
-        #rules-modal .modal-body {
-            padding: 1.5rem 2rem 2rem 2rem;
-            max-height: calc(80vh - 120px); 
-            overflow-y: auto; 
-        }
-        #rules-modal ul {
-            margin-left: 20px;
-            margin-bottom: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 10px; 
-        }
-        #rules-modal li {
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        #rules-modal .modal-close-btn {
-            display: block;
-            width: 50%;
-            margin: 0 auto; 
-        }
-
+        #rules-modal .modal-body { text-align: left; font-size: 0.95rem; line-height: 1.6; }
+        #rules-modal ul { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-    <!-- Kontainer Utama -->
     <div class="game-container" id="game-container">
-        
-        <!-- Panel Kiri (Papan Permainan) -->
+        <!-- Papan -->
         <div class="left-panel">
-            <div id="game-board">
-                <!-- Kotak akan dibuat oleh JavaScript -->
-            </div>
-
-            <!-- Tombol Aksi Papan -->
+            <div id="game-board"></div>
             <div class="board-actions">
                 <button id="end-game-btn" class="btn btn-danger">End Game</button>
-                <button id="reset-button" class="btn btn-secondary">Restart Game</button>
+                <button id="reset-button" class="btn btn-secondary">Restart</button>
             </div>
         </div>
 
-        <!-- Panel Kanan (Dashboard) -->
+        <!-- Dashboard -->
         <div class="right-panel">
-        
-            <!-- Pengaturan Pra-Permainan (Halaman Muka) -->
             <div id="pre-game-settings">
-                
-                <!-- Elemen Selamat Datang -->
                 <div class="welcome-header">
-                    <img src="https://cdn-icons-png.flaticon.com/512/8207/8207865.png" alt="Ladder" class="header-deco-img">
-                    <h1>Welcome!</h1>
-                    <img src="https://cdn-icons-png.flaticon.com/512/8207/8207897.png" alt="Snake" class="header-deco-img">
+                    <h1>Snake & Ladder ENGLISH</h1>
                 </div>
-
-                <marquee class="welcome-marquee" behavior="scroll" direction="left">
-                    Welcome to Snake & Ladder ENGLISH! Play and test your English Pronunciation based on YPS Edition IPA!
-                </marquee>
-
-                <div>
-                    <label for="player-count">Number of Players:</label>
-                    <select id="player-count" style="padding: 0.5rem; border-radius: 5px; border: 1px solid var(--color-border); width: 100%;">
-                        <option value="1">1 Player</option>
-                        <option value="2" selected>2 Players</option>
-                        <option value="3">3 Players</option>
-                        <option value="4">4 Players</option>
-                        <option value="5">5 Players</option>
-                        <option value="6">6 Players</option>
-                    </select>
-                </div>
+                <marquee class="welcome-marquee">Test your English Pronunciation based on YPS Edition IPA!</marquee>
                 
-                <!-- Kontainer Input Nama Pemain -->
+                <label>Number of Players:</label>
+                <select id="player-count" style="padding: 0.5rem; border-radius: 5px; width: 100%;">
+                    <option value="1">1 Player</option>
+                    <option value="2" selected>2 Players</option>
+                    <option value="3">3 Players</option>
+                    <option value="4">4 Players</option>
+                </select>
+                
                 <div id="player-names-container">
                     <div class="player-name-input" id="p1-input-div" style="display:flex;">
-                        <label for="p1-name">Player 1:</label>
-                        <input type="text" id="p1-name" placeholder="Player 1 Name" value="Player 1">
+                        <label>Player 1:</label><input type="text" id="p1-name" value="Player 1">
                     </div>
                     <div class="player-name-input" id="p2-input-div" style="display:flex;">
-                        <label for="p2-name">Player 2:</label>
-                        <input type="text" id="p2-name" placeholder="Player 2 Name" value="Player 2">
+                        <label>Player 2:</label><input type="text" id="p2-name" value="Player 2">
                     </div>
                     <div class="player-name-input" id="p3-input-div">
-                        <label for="p3-name">Player 3:</label>
-                        <input type="text" id="p3-name" placeholder="Player 3 Name" value="Player 3">
+                        <label>Player 3:</label><input type="text" id="p3-name" value="Player 3">
                     </div>
                     <div class="player-name-input" id="p4-input-div">
-                        <label for="p4-name">Player 4:</label>
-                        <input type="text" id="p4-name" placeholder="Player 4 Name" value="Player 4">
-                    </div>
-                    <div class="player-name-input" id="p5-input-div">
-                        <label for="p5-name">Player 5:</label>
-                        <input type="text" id="p5-name" placeholder="Player 5 Name" value="Player 5">
-                    </div>
-                    <div class="player-name-input" id="p6-input-div">
-                        <label for="p6-name">Player 6:</label>
-                        <input type="text" id="p6-name" placeholder="Player 6 Name" value="Player 6">
+                        <label>Player 4:</label><input type="text" id="p4-name" value="Player 4">
                     </div>
                 </div>
 
-                <!-- Kontainer Tombol Aksi -->
                 <div class="actions-container">
                     <button id="show-rules-btn" class="btn btn-secondary">Rules</button>
                     <button id="start-game-btn" class="btn">Start Game</button>
                 </div>
-
             </div>
             
-            <!-- Judul Dashboard (Saat Game Berlangsung) -->
-            <h1 class="dashboard-title">Snake & Ladder ENGLISH</h1>
-
-            <!-- Info Giliran -->
+            <h1 class="dashboard-title">Snake & Ladder</h1>
             <div id="turn-display">
                 <span id="turn-text">Turn: Player 1</span>
                 <span id="player-turn-color"></span>
                 <ul id="winner-list"></ul> 
-                <div id="perfect-score-list"></div>
             </div>
             
-            <!-- Tombol Unduh -->
-            <button id="download-results-btn" class="btn btn-secondary">Download Results (PDF)</button>
+            <button id="download-results-btn" class="btn btn-secondary" style="margin-bottom: 1rem;">Download Results (PDF)</button>
             
-            <!-- Kontainer Dadu -->
             <div id="dice-container">
                 <div class="scene">
                     <div class="cube" id="dice-cube">
-                        <div class="face front"></div>
-                        <div class="face back"></div>
-                        <div class="face right"></div>
-                        <div class="face left"></div>
-                        <div class="face top"></div>
-                        <div class="face bottom"></div>
+                        <div class="face front"></div><div class="face back"></div>
+                        <div class="face right"></div><div class="face left"></div>
+                        <div class="face top"></div><div class="face bottom"></div>
                     </div>
                 </div>
                 <button id="roll-button" class="btn">Roll Dice!</button>
             </div>
             
-            <!-- Log Permainan -->
             <div id="game-log-container">
-                <h3>Game Log</h3>
-                <div id="game-log">
-                    <!-- Log ditambahkan via JS -->
-                </div>
+                <h3 style="margin-bottom: 5px;">Game Log</h3>
+                <div id="game-log"></div>
             </div>
-
         </div>
     </div>
 
-    <!-- Modal Pertanyaan -->
-    <div id="question-modal">
+    <!-- Modals -->
+    <div id="question-modal" class="modal">
         <div class="modal-content">
-            <h2><i class="fas fa-question-circle"></i> IPA Pronunciation!</h2>
+            <h2><i class="fas fa-question-circle"></i> IPA Pronunciation Challenge</h2>
             <div class="modal-body">
                 <p id="modal-timer">Time: 01:00</p>
-                <p id="question-text">The question will appear here...</p>
-                <div id="options-container">
-                    <!-- Opsi dari JS -->
-                </div>
-                <div id="modal-feedback"></div>
+                <p id="question-text"></p>
+                <div id="options-container"></div>
+                <div id="modal-feedback" style="font-weight:bold; margin-top: 10px;"></div>
             </div>
         </div>
     </div>
 
-    <!-- Modal Aturan Permainan -->
-    <div id="rules-modal">
+    <div id="rules-modal" class="modal">
         <div class="modal-content">
-            <h2><i class="fas fa-book-open"></i> Game Rules</h2>
+            <h2>Game Rules</h2>
             <div class="modal-body">
                 <ul>
-                    <li>Choose 1-6 players and enter your names.</li>
-                    <li>Click "Roll Dice!" to move your pawn.</li>
-                    <li>If you land on a ladder, you will climb up.</li>
-                    <li>If you land on a snake, you will slide down.</li>
-                    <li>If you land on a '?' box, you must answer an English Pronunciation question within 1 minute.</li>
-                    <li>If your answer is correct, you stay in your place safely.</li>
-                    <li>If your answer is wrong or time runs out, you move back 2 spaces.</li>
-                    <li>If you land on the same box as another player, nothing happens.</li>
-                    <li>The first player to reach square 100 exactly wins the game!</li>
+                    <li>Roll the dice to move your pawn.</li>
+                    <li>Ladders take you up, Snakes bring you down.</li>
+                    <li>Land on '?' to answer an English Pronunciation question.</li>
+                    <li>Answer correctly to stay safely. Wrong answer or timeout = move back 2 spaces.</li>
+                    <li>First to reach exactly 100 wins!</li>
                 </ul>
-                <button class="btn modal-close-btn" id="close-rules-btn">Got it!</button>
+                <button class="btn" id="close-rules-btn" style="margin-top:1rem;">Got it!</button>
             </div>
         </div>
     </div>
 
 <script>
-    // Konfigurasi Permainan
-    const playerColors = ['#E53935', '#1E88E5', '#43A047', '#FDD835', '#8E24AA', '#00ACC1'];
-    let players = [];
-    let currentPlayerIndex = 0;
-    let gameActive = false;
-    let finishedPlayers = [];
+    const playerColors = ['#D32F2F', '#1976D2', '#388E3C', '#FBC02D'];
+    let players = [], currentPlayerIndex = 0, gameActive = false, finishedPlayers = [];
     
-    // Konfigurasi Ular, Tangga, dan Pertanyaan
+    // Board config
     const ladders = { 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91 };
     const snakes = { 17: 7, 54: 34, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 99: 78 };
     const questionCells = [8, 12, 23, 35, 45, 52, 68, 77, 86, 96];
 
-    // Bank Soal Berdasarkan Materi Pronunciation (YPS Edition)
+    // Bank Soal YPS
     const questionsBank = [
-        { q: "What is the IPA symbol for the vowel sound in the word 'arm'?", options: ["ɑ", "ʌ", "æ", "ə"], answer: 0 },
-        { q: "Which word contains the monophthong /ʌ/ as shown in the material?", options: ["arm", "us", "pool", "bear"], answer: 1 },
-        { q: "The vowel sound in the word 'each' is represented by which symbol?", options: ["ɪ", "i", "ɛ", "eɪ"], answer: 1 },
-        { q: "What word is used as an example for the short vowel /ɪ/?", options: ["little", "pool", "took", "animal"], answer: 0 },
-        { q: "The /u/ sound is found in which of the following words?", options: ["took", "pool", "us", "arm"], answer: 1 },
-        { q: "Which symbol represents the vowel sound in 'took'?", options: ["u", "ʊ", "ɔ", "ɚ"], answer: 1 },
+        { q: "What is the IPA symbol for the vowel sound in 'arm'?", options: ["ɑ", "ʌ", "æ", "ə"], answer: 0 },
+        { q: "Which word contains the monophthong /ʌ/?", options: ["arm", "us", "pool", "bear"], answer: 1 },
+        { q: "The vowel sound in 'each' is:", options: ["ɪ", "i", "ɛ", "eɪ"], answer: 1 },
+        { q: "What word represents the short vowel /ɪ/?", options: ["little", "pool", "took", "animal"], answer: 0 },
+        { q: "The /u/ sound is found in:", options: ["took", "pool", "us", "arm"], answer: 1 },
+        { q: "Which symbol represents the vowel in 'took'?", options: ["u", "ʊ", "ɔ", "ɚ"], answer: 1 },
         { q: "The word 'bear' contains which monophthong?", options: ["ɛ", "æ", "ə", "eɪ"], answer: 0 },
-        { q: "What is the IPA symbol for the vowel sound in 'animal'?", options: ["ʌ", "ɑ", "æ", "ə"], answer: 2 },
-        { q: "The word 'store' is an example for which vowel symbol?", options: ["ɔ", "oʊ", "ʊ", "ɑ"], answer: 0 },
-        { q: "Which symbol represents the sound found in 'aware'?", options: ["ɚ", "ə", "æ", "ɛ"], answer: 1 },
-        { q: "The vowel sound in 'bender' is represented by:", options: ["ə", "ɚ", "ɔ", "ʌ"], answer: 1 },
-        { q: "Which of the following is a Diphthong (Double Vowel)?", options: ["ɑ", "ɪ", "eɪ", "ʊ"], answer: 2 },
-        { q: "The word 'ace' contains which diphthong?", options: ["aɪ", "eɪ", "oʊ", "ɔɪ"], answer: 1 },
-        { q: "Which word is an example of the /aɪ/ diphthong?", options: ["ace", "loyal", "dialog", "okay"], answer: 2 },
-        { q: "The diphthong /ɔɪ/ is found in the word:", options: ["loyal", "bowel", "okay", "dialog"], answer: 0 },
-        { q: "What is the IPA symbol for the diphthong in 'bowel'?", options: ["oʊ", "aʊ", "ɔɪ", "aɪ"], answer: 1 },
-        { q: "The word 'okay' is used as an example for which diphthong?", options: ["eɪ", "oʊ", "aʊ", "ɔɪ"], answer: 1 },
-        { q: "Which of the following is classified as a 'Strange Consonant'?", options: ["p", "b", "θ", "k"], answer: 2 },
-        { q: "The word 'worth' contains which strange consonant?", options: ["ð", "θ", "ʃ", "ʒ"], answer: 1 },
-        { q: "Which symbol represents the strange consonant sound in 'cloth'?", options: ["ð", "θ", "tʃ", "dʒ"], answer: 0 },
-        { q: "The strange consonant /ʃ/ is found in which word?", options: ["Dutch", "tissue", "massage", "magic"], answer: 1 },
-        { q: "The word 'Dutch' contains which consonant symbol?", options: ["ʃ", "tʃ", "ʒ", "dʒ"], answer: 1 },
-        { q: "Which word is an example of the /ʒ/ sound?", options: ["massage", "magic", "bank", "tissue"], answer: 0 },
-        { q: "The strange consonant /dʒ/ is found in the word:", options: ["Dutch", "massage", "magic", "bank"], answer: 2 },
-        { q: "Which symbol represents the strange consonant in 'bank'?", options: ["n", "m", "ŋ", "g"], answer: 2 },
-        { q: "Which of the following is an 'Ordinary Consonant'?", options: ["θ", "ð", "p", "ʃ"], answer: 2 },
-        { q: "The word 'globe' contains which ordinary consonant?", options: ["p", "b", "k", "t"], answer: 1 },
-        { q: "The ordinary consonant /k/ is exemplified by which word?", options: ["jump", "globe", "quit", "dog"], answer: 2 },
-        { q: "Which word contains the ordinary consonant /v/ as shown in the material?", options: ["wife", "serve", "empty", "guidance"], answer: 1 },
-        { q: "The word 'next' is an example of which ordinary consonant?", options: ["n", "x", "s", "t"], answer: 2 }
+        { q: "What is the IPA symbol for 'animal'?", options: ["ʌ", "ɑ", "æ", "ə"], answer: 2 },
+        { q: "The word 'store' is an example for:", options: ["ɔ", "oʊ", "ʊ", "ɑ"], answer: 0 },
+        { q: "Which symbol represents the sound in 'aware'?", options: ["ɚ", "ə", "æ", "ɛ"], answer: 1 },
+        { q: "The diphthong in 'ace' is:", options: ["aɪ", "eɪ", "oʊ", "ɔɪ"], answer: 1 },
+        { q: "Which word has the /aɪ/ diphthong?", options: ["ace", "loyal", "dialog", "okay"], answer: 2 },
+        { q: "The diphthong /ɔɪ/ is found in:", options: ["loyal", "bowel", "okay", "dialog"], answer: 0 },
+        { q: "What is the symbol for the diphthong in 'bowel'?", options: ["oʊ", "aʊ", "ɔɪ", "aɪ"], answer: 1 },
+        { q: "The strange consonant /θ/ is found in:", options: ["this", "think", "shoe", "massage"], answer: 1 },
+        { q: "The word 'this' contains which strange consonant?", options: ["ð", "θ", "ʃ", "ʒ"], answer: 0 },
+        { q: "Which word has the /ʃ/ sound?", options: ["Dutch", "shoe", "massage", "magic"], answer: 1 }
     ];
 
     let timerInterval;
 
-    // Elemen DOM
-    const boardEl = document.getElementById('game-board');
-    const logEl = document.getElementById('game-log');
-    const rollBtn = document.getElementById('roll-button');
-    const diceCube = document.getElementById('dice-cube');
-    const playerCountSelect = document.getElementById('player-count');
-    
-    // Modal
-    const questionModal = document.getElementById('question-modal');
-    const rulesModal = document.getElementById('rules-modal');
-    
-    // Inisialisasi UI Input Pemain
-    playerCountSelect.addEventListener('change', (e) => {
-        const count = parseInt(e.target.value);
-        for(let i=1; i<=6; i++) {
-            document.getElementById(`p${i}-input-div`).style.display = (i <= count) ? 'flex' : 'none';
-        }
-    });
-
-    // Menampilkan Aturan
-    document.getElementById('show-rules-btn').addEventListener('click', () => rulesModal.classList.add('visible'));
-    document.getElementById('close-rules-btn').addEventListener('click', () => rulesModal.classList.remove('visible'));
-
-    // Inisialisasi Papan
+    // Setup Board
     function createBoard() {
+        const boardEl = document.getElementById('game-board');
         boardEl.innerHTML = '';
         let rowDir = -1; 
         for (let row = 9; row >= 0; row--) {
             rowDir *= -1;
             for (let col = 0; col < 10; col++) {
-                let num;
-                if (rowDir === 1) {
-                    num = row * 10 + col + 1; // Kiri ke Kanan
-                } else {
-                    num = row * 10 + (9 - col) + 1; // Kanan ke Kiri
-                }
-                
+                let num = rowDir === 1 ? row * 10 + col + 1 : row * 10 + (9 - col) + 1;
                 const cell = document.createElement('div');
-                cell.className = 'cell';
-                cell.setAttribute('data-number', num);
-                cell.textContent = num;
+                cell.className = 'cell'; cell.dataset.number = num; cell.textContent = num;
 
-                // Tambah dekorasi
-                if (snakes[num]) {
-                    cell.innerHTML += `<div style="position:absolute; font-size:1.5rem; opacity:0.8; bottom:0;">🐍</div>`;
-                } else if (ladders[num]) {
-                    cell.innerHTML += `<div style="position:absolute; font-size:1.5rem; opacity:0.8; bottom:0;">🪜</div>`;
-                } else if (questionCells.includes(num)) {
-                    cell.innerHTML += `<div class="question-mark">?</div>`;
-                }
-
+                if (snakes[num]) cell.innerHTML += `<div style="position:absolute; font-size:1.5rem; bottom:0;">🐍</div>`;
+                else if (ladders[num]) cell.innerHTML += `<div style="position:absolute; font-size:1.5rem; bottom:0;">🪜</div>`;
+                else if (questionCells.includes(num)) cell.innerHTML += `<div class="question-mark">?</div>`;
                 boardEl.appendChild(cell);
             }
         }
     }
 
-    // Memulai Permainan
-    document.getElementById('start-game-btn').addEventListener('click', () => {
-        const count = parseInt(playerCountSelect.value);
-        players = [];
-        
-        for (let i = 0; i < count; i++) {
-            const name = document.getElementById(`p${i+1}-name`).value || `Player ${i+1}`;
-            players.push({
-                id: i,
-                name: name,
-                pos: 1, // Start at 1
-                color: playerColors[i],
-                finished: false
-            });
+    // Initialize Menu
+    document.getElementById('player-count').addEventListener('change', e => {
+        for(let i=1; i<=4; i++) {
+            document.getElementById(`p${i}-input-div`).style.display = (i <= e.target.value) ? 'flex' : 'none';
         }
-        
-        currentPlayerIndex = 0;
-        finishedPlayers = [];
-        gameActive = true;
-        
-        document.getElementById('game-container').classList.add('game-started');
-        document.getElementById('winner-list').innerHTML = '';
-        logEl.innerHTML = '';
-        
-        createBoard();
-        drawAllPawns();
-        updateTurnDisplay();
-        logMessage("Game Started! Good luck.");
     });
 
-    // Menggambar Bidak
-    function drawAllPawns() {
-        // Hapus semua bidak lama
+    document.getElementById('show-rules-btn').onclick = () => document.getElementById('rules-modal').classList.add('visible');
+    document.getElementById('close-rules-btn').onclick = () => document.getElementById('rules-modal').classList.remove('visible');
+
+    // Start Game
+    document.getElementById('start-game-btn').onclick = () => {
+        const count = parseInt(document.getElementById('player-count').value);
+        players = [];
+        for (let i=0; i<count; i++) {
+            players.push({
+                id: i, name: document.getElementById(`p${i+1}-name`).value || `Player ${i+1}`,
+                pos: 1, color: playerColors[i], finished: false
+            });
+        }
+        currentPlayerIndex = 0; finishedPlayers = []; gameActive = true;
+        document.getElementById('game-container').classList.add('game-started');
+        document.getElementById('winner-list').innerHTML = '';
+        document.getElementById('game-log').innerHTML = '';
+        createBoard(); drawPawns(); updateTurn();
+        log("Game Started!");
+    };
+
+    function drawPawns() {
         document.querySelectorAll('.pawn').forEach(p => p.remove());
-        
         players.forEach(p => {
             if (p.finished) return;
             const cell = document.querySelector(`.cell[data-number="${p.pos}"]`);
             if (cell) {
                 const pawn = document.createElement('div');
-                pawn.className = 'pawn';
-                pawn.setAttribute('data-player-id', p.id);
+                pawn.className = 'pawn'; pawn.dataset.playerId = p.id;
                 pawn.style.backgroundColor = p.color;
                 pawn.innerHTML = '<i class="fas fa-user"></i>';
                 cell.appendChild(pawn);
@@ -1001,254 +582,163 @@
         });
     }
 
-    // Mengganti Giliran
-    function nextTurn() {
-        if (!gameActive) return;
-        
-        do {
-            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
-        } while (players[currentPlayerIndex].finished && finishedPlayers.length < players.length);
-        
-        updateTurnDisplay();
-        rollBtn.disabled = false;
-    }
-
-    function updateTurnDisplay() {
+    function updateTurn() {
         if(finishedPlayers.length === players.length) return;
         const p = players[currentPlayerIndex];
         document.getElementById('turn-text').textContent = `Turn: ${p.name}`;
         document.getElementById('player-turn-color').style.backgroundColor = p.color;
     }
 
-    function logMessage(msg) {
-        const p = document.createElement('p');
-        p.textContent = msg;
-        logEl.appendChild(p);
-        logEl.scrollTop = logEl.scrollHeight;
+    function log(msg) {
+        const p = document.createElement('p'); p.textContent = msg;
+        const logEl = document.getElementById('game-log');
+        logEl.appendChild(p); logEl.scrollTop = logEl.scrollHeight;
     }
 
-    // Logika Dadu
-    rollBtn.addEventListener('click', () => {
+    // Dice & Move logic
+    const rollBtn = document.getElementById('roll-button');
+    const diceCube = document.getElementById('dice-cube');
+    
+    rollBtn.onclick = () => {
         if (!gameActive) return;
         rollBtn.disabled = true;
-        
-        // Reset animasi
-        diceCube.className = 'cube';
-        void diceCube.offsetWidth; // trigger reflow
-        diceCube.classList.add('rolling');
+        diceCube.className = 'cube'; void diceCube.offsetWidth; diceCube.classList.add('rolling');
         
         setTimeout(() => {
-            const result = Math.floor(Math.random() * 6) + 1;
-            diceCube.className = `cube show-${result}`; // Hapus rolling, tunjukkan hasil
-            
-            logMessage(`${players[currentPlayerIndex].name} rolled a ${result}`);
-            movePlayer(result);
-            
-        }, 1000); // Tunggu animasi dadu
-    });
+            const res = Math.floor(Math.random() * 6) + 1;
+            diceCube.className = `cube show-${res}`;
+            log(`${players[currentPlayerIndex].name} rolled a ${res}`);
+            move(res);
+        }, 1000);
+    };
 
-    // Pergerakan Pemain
-    function movePlayer(steps) {
+    function move(steps) {
         const p = players[currentPlayerIndex];
         let newPos = p.pos + steps;
-        
-        // Bouncing logic if > 100
         if (newPos > 100) {
-            const bounce = newPos - 100;
-            newPos = 100 - bounce;
-            logMessage(`${p.name} bounced back to ${newPos}`);
+            newPos = 100 - (newPos - 100);
+            log(`${p.name} bounced back to ${newPos}`);
         }
+        p.pos = newPos; drawPawns();
         
-        p.pos = newPos;
-        drawAllPawns();
+        if (p.pos === 100) { handleWin(p); return; }
         
-        // Cek Menang
-        if (p.pos === 100) {
-            handleWin(p);
-            return;
-        }
-        
-        // Cek Ular / Tangga / Pertanyaan
         setTimeout(() => {
             if (snakes[p.pos]) {
-                logMessage(`Oh no! ${p.name} swallowed by a snake down to ${snakes[p.pos]}`);
-                p.pos = snakes[p.pos];
-                drawAllPawns();
-                nextTurn();
+                log(`🐍 ${p.name} swallowed by snake to ${snakes[p.pos]}`);
+                p.pos = snakes[p.pos]; drawPawns(); next();
             } else if (ladders[p.pos]) {
-                logMessage(`Yay! ${p.name} climbed a ladder to ${ladders[p.pos]}`);
-                p.pos = ladders[p.pos];
-                drawAllPawns();
-                nextTurn();
+                log(`🪜 ${p.name} climbed ladder to ${ladders[p.pos]}`);
+                p.pos = ladders[p.pos]; drawPawns(); next();
             } else if (questionCells.includes(p.pos)) {
-                logMessage(`${p.name} landed on a Question Box!`);
-                triggerQuestion(p);
-            } else {
-                nextTurn();
-            }
+                log(`${p.name} landed on '?'`); showQuestion(p);
+            } else { next(); }
         }, 600);
     }
 
-    function handleWin(p) {
-        p.finished = true;
-        finishedPlayers.push(p);
-        logMessage(`🎉 ${p.name} has reached 100!`);
-        drawAllPawns();
-        
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 }
-        });
-        
-        if (finishedPlayers.length === players.length || (players.length > 1 && finishedPlayers.length === players.length - 1)) {
-            endGame();
-        } else {
-            nextTurn();
-        }
+    function next() {
+        if (!gameActive) return;
+        do { currentPlayerIndex = (currentPlayerIndex + 1) % players.length; }
+        while (players[currentPlayerIndex].finished && finishedPlayers.length < players.length);
+        updateTurn(); rollBtn.disabled = false;
     }
 
-    // Logika Pertanyaan
-    function triggerQuestion(player) {
-        const qData = questionsBank[Math.floor(Math.random() * questionsBank.length)];
+    function handleWin(p) {
+        p.finished = true; finishedPlayers.push(p);
+        log(`🎉 ${p.name} reached 100!`); drawPawns();
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        if (finishedPlayers.length >= players.length - 1) endGame(); else next();
+    }
+
+    // Question Logic
+    const qModal = document.getElementById('question-modal');
+    function showQuestion(player) {
+        const q = questionsBank[Math.floor(Math.random() * questionsBank.length)];
+        document.getElementById('question-text').textContent = q.q;
+        const opts = document.getElementById('options-container'); opts.innerHTML = '';
         
-        document.getElementById('question-text').textContent = qData.q;
-        const optsContainer = document.getElementById('options-container');
-        optsContainer.innerHTML = '';
-        
-        qData.options.forEach((opt, idx) => {
+        q.options.forEach((opt, idx) => {
             const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.textContent = opt;
-            btn.onclick = () => answerQuestion(player, idx, qData.answer, optsContainer);
-            optsContainer.appendChild(btn);
+            btn.className = 'option-btn'; btn.textContent = opt;
+            btn.onclick = () => answer(player, idx, q.answer);
+            opts.appendChild(btn);
         });
         
         document.getElementById('modal-feedback').textContent = '';
-        questionModal.classList.add('visible');
+        qModal.classList.add('visible');
         
-        // Timer
         let timeLeft = 60;
-        document.getElementById('modal-timer').textContent = `Time: 00:${timeLeft < 10 ? '0'+timeLeft : timeLeft}`;
-        
+        document.getElementById('modal-timer').textContent = `Time: 00:${timeLeft}`;
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
             timeLeft--;
             document.getElementById('modal-timer').textContent = `Time: 00:${timeLeft < 10 ? '0'+timeLeft : timeLeft}`;
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                timeOutWrong(player, optsContainer, qData.answer);
-            }
+            if (timeLeft <= 0) { clearInterval(timerInterval); timeOut(player, q.answer); }
         }, 1000);
     }
 
-    function answerQuestion(player, selectedIdx, correctIdx, optsContainer) {
+    function answer(player, selected, correct) {
         clearInterval(timerInterval);
-        const btns = optsContainer.querySelectorAll('.option-btn');
+        const btns = document.querySelectorAll('.option-btn');
         btns.forEach(b => b.disabled = true);
         
-        const feedback = document.getElementById('modal-feedback');
-        if (selectedIdx === correctIdx) {
-            btns[selectedIdx].classList.add('correct');
-            feedback.textContent = "Correct! You stay safely.";
-            feedback.className = 'correct';
-            logMessage(`${player.name} answered correctly.`);
-            setTimeout(() => {
-                questionModal.classList.remove('visible');
-                nextTurn();
-            }, 2000);
+        const fb = document.getElementById('modal-feedback');
+        if (selected === correct) {
+            btns[selected].classList.add('correct');
+            fb.textContent = "Correct! You stay safely."; fb.style.color = "var(--color-success)";
+            log(`${player.name} answered correctly.`);
+            setTimeout(() => { qModal.classList.remove('visible'); next(); }, 1500);
         } else {
-            btns[selectedIdx].classList.add('incorrect');
-            btns[correctIdx].classList.add('correct');
-            feedback.textContent = "Wrong! Move back 2 spaces.";
-            feedback.className = 'incorrect';
-            logMessage(`${player.name} answered wrong. Moved back 2 spaces.`);
-            
+            btns[selected].classList.add('incorrect'); btns[correct].classList.add('correct');
+            fb.textContent = "Wrong! Move back 2 spaces."; fb.style.color = "var(--color-danger)";
+            log(`${player.name} answered wrong. Move back 2.`);
             setTimeout(() => {
-                questionModal.classList.remove('visible');
-                player.pos = Math.max(1, player.pos - 2);
-                drawAllPawns();
-                nextTurn();
-            }, 2500);
+                qModal.classList.remove('visible');
+                player.pos = Math.max(1, player.pos - 2); drawPawns(); next();
+            }, 2000);
         }
     }
 
-    function timeOutWrong(player, optsContainer, correctIdx) {
-        const btns = optsContainer.querySelectorAll('.option-btn');
-        btns.forEach(b => b.disabled = true);
-        btns[correctIdx].classList.add('correct');
-        
-        const feedback = document.getElementById('modal-feedback');
-        feedback.textContent = "Time's up! Move back 2 spaces.";
-        feedback.className = 'incorrect';
-        logMessage(`${player.name} ran out of time. Moved back 2 spaces.`);
-        
+    function timeOut(player, correct) {
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true); btns[correct].classList.add('correct');
+        const fb = document.getElementById('modal-feedback');
+        fb.textContent = "Time's up! Move back 2 spaces."; fb.style.color = "var(--color-danger)";
+        log(`${player.name} ran out of time. Move back 2.`);
         setTimeout(() => {
-            questionModal.classList.remove('visible');
-            player.pos = Math.max(1, player.pos - 2);
-            drawAllPawns();
-            nextTurn();
-        }, 2500);
+            qModal.classList.remove('visible');
+            player.pos = Math.max(1, player.pos - 2); drawPawns(); next();
+        }, 2000);
     }
 
-    // Mengakhiri Permainan
+    // End & Tools
     function endGame() {
-        gameActive = false;
-        rollBtn.disabled = true;
+        gameActive = false; rollBtn.disabled = true;
         document.getElementById('turn-text').textContent = "Game Over!";
         document.getElementById('player-turn-color').style.display = 'none';
+        players.forEach(p => { if (!p.finished) finishedPlayers.push(p); });
         
-        // Masukkan player sisa ke list finish
-        players.forEach(p => {
-            if (!p.finished) finishedPlayers.push(p);
-        });
-
-        const wList = document.getElementById('winner-list');
-        wList.innerHTML = '<h3>Rankings</h3>';
-        finishedPlayers.forEach((p, index) => {
-            wList.innerHTML += `<li><span>#${index + 1} ${p.name}</span> <span class="score">Sq: ${p.pos}</span></li>`;
-        });
-        
+        const list = document.getElementById('winner-list');
+        list.innerHTML = '<h3>Rankings</h3>';
+        finishedPlayers.forEach((p, i) => list.innerHTML += `<li><span>#${i+1} ${p.name}</span> <b>Sq: ${p.pos}</b></li>`);
         document.getElementById('download-results-btn').style.display = 'block';
     }
 
-    // Tombol Aksi Bawah
-    document.getElementById('end-game-btn').addEventListener('click', () => {
-        if(confirm("Are you sure you want to end the game early?")) {
-            endGame();
-        }
-    });
-
-    document.getElementById('reset-button').addEventListener('click', () => {
-        if(confirm("Return to main menu?")) {
+    document.getElementById('end-game-btn').onclick = () => { if(confirm("End early?")) endGame(); };
+    document.getElementById('reset-button').onclick = () => {
+        if(confirm("Return to menu?")) {
             document.getElementById('game-container').classList.remove('game-started');
             document.getElementById('player-turn-color').style.display = 'inline-block';
         }
-    });
+    };
 
-    // Fitur Unduh PDF
-    document.getElementById('download-results-btn').addEventListener('click', () => {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
-        
-        doc.setFontSize(18);
-        doc.text("Snake & Ladder ENGLISH - Game Results", 14, 22);
-        
-        const tableData = finishedPlayers.map((p, index) => {
-            return [index + 1, p.name, p.pos];
-        });
-
-        doc.autoTable({
-            startY: 30,
-            head: [['Rank', 'Player Name', 'Final Square']],
-            body: tableData,
-            theme: 'grid',
-            headStyles: { fillColor: [0, 123, 255] }
-        });
-        
-        doc.save("Snake_Ladder_Results.pdf");
-    });
-
+    document.getElementById('download-results-btn').onclick = () => {
+        const { jsPDF } = window.jspdf; const doc = new jsPDF();
+        doc.setFontSize(18); doc.text("Snake & Ladder Results", 14, 22);
+        const data = finishedPlayers.map((p, i) => [i+1, p.name, p.pos]);
+        doc.autoTable({ startY: 30, head: [['Rank', 'Name', 'Square']], body: data, theme: 'grid' });
+        doc.save("Game_Results.pdf");
+    };
 </script>
 </body>
 </html>
